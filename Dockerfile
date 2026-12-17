@@ -29,6 +29,9 @@ RUN chmod +x ./Docker/scripts/* && dos2unix ./Docker/scripts/*
 
 RUN ./Docker/scripts/generate_database.sh
 
+# Set the maximum old space size for Node.js to 3072 MB
+ENV NODE_OPTIONS="--max-old-space-size=3072"
+
 RUN npm run build
 
 FROM node:24-alpine AS final
